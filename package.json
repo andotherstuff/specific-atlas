@@ -4,10 +4,15 @@
   "description": "A real-Nostr interactive atlas of Donald Judd's life, work, geographies, and ideas.",
   "type": "module",
   "scripts": {
-    "start": "python3 -m http.server 8011"
+    "start": "python3 -m http.server 8011",
+    "build": "./build.sh",
+    "deploy": "./build.sh && cf deploy ./dist"
   },
   "dependencies": {
     "nostr-tools": "^2.10.4",
     "puppeteer-core": "^23.11.1"
+  },
+  "devDependencies": {
+    "cf": "1.0.0-rc.7"
   }
 }
