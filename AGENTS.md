@@ -43,11 +43,20 @@ rule.
 
 ## Before you write code
 
-- No build step. `index.html` loads `styles.css` and `src/app.js` directly, and
+- No compile step. `index.html` loads `styles.css` and `src/app.js` directly, and
   `app.js` imports `data.js`, `graph.js`, and `nostr.js` as ES modules by URL.
 - Run `./bump-cache.sh` once per release after changing any local asset, then
   commit. It rewrites the `?v=N` query on every local URL so browsers do not
   serve stale code.
+- The site is hosted on Cloudflare as an assets-only Worker, not GitHub Pages.
+  `npm run deploy` runs `build.sh`, which copies the public files into `dist/`,
+  then `cf deploy ./dist`. A new file the page loads must be added to
+  `build.sh` or it will not be deployed.
+- Keep `workersDev: false` in `cloudflare.config.ts`. The account's workers.dev
+  subdomain belongs to another project.
+- Inside this repo `cf` runs the pinned `1.0.0-rc.7` from `node_modules`, which
+  lacks some API commands (such as `dns records batch`). Run those from outside
+  the repo.
 - Never commit an nsec or any other private key. `src/nostr.js` holds public
   keys only.
 - `docs/` is excluded from the repo via `.git/info/exclude` and is intentionally

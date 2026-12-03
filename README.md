@@ -60,6 +60,21 @@ Dependencies load from CDNs at runtime: [`d3`](https://d3js.org) v7 (graph + pro
 and [`nostr-tools`](https://github.com/nbd-wtf/nostr-tools) v2 (keys, signing, relays).
 An internet connection is needed for the Nostr layer and the CDNs.
 
+## Deploy
+
+specificatlas.org is served by a Cloudflare Worker named `specific-atlas` that
+holds only static files. There is no Worker code.
+
+```bash
+npm install            # once, for the pinned cf CLI
+npm run deploy         # ./build.sh, then cf deploy ./dist
+```
+
+`build.sh` copies `index.html`, `styles.css` and `src/*.js` into `dist/`, so
+nothing else in the repo is uploaded. If the page starts loading a new local
+file, add it to `build.sh`. specificatlas.com and www.specificatlas.org redirect
+to specificatlas.org through redirect rules on their Cloudflare zones.
+
 ## Key safety
 
 Do not commit an `nsec`, hex secret key, `.env` with secrets, or any private-key material.
